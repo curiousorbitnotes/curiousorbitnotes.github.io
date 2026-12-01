@@ -44,6 +44,18 @@
     figcaption strong { color: var(--ink); }
     .limits { padding: 2.8rem 0 2rem; max-width: 76ch; }
     footer { border-top: 1px solid var(--rule); color: var(--muted); padding: 1.15rem 0; font-size: .9rem; }
+    .story { max-width: 78ch; padding: 2.2rem 0 .4rem; }
+    .story h2, .method h2 { margin-top: 0; }
+    .story p { color: var(--muted); }
+    .story .lead { color: var(--ink); font-size: 1.12rem; }
+    .story ul { color: var(--muted); padding-left: 1.2rem; }
+    .story li { margin: .45rem 0; }
+    .story li strong { color: var(--ink); }
+    .key { display: grid; gap: .55rem; margin: 1.1rem 0 .6rem; padding: 0; list-style: none; }
+    .key li { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); gap: .8rem; color: var(--muted); }
+    .key b { color: var(--accent); font-variant-numeric: tabular-nums; }
+    .key span strong { color: var(--ink); }
+    .keyline { display: block; margin-top: .5rem; font-size: .93rem; }
     @media (max-width: 42rem) {
       .shell { width: calc(100% - 2rem); }
       .results { grid-template-columns: 1fr; }
@@ -70,33 +82,64 @@
         <a class="secondary" href="#figures">Study figures</a>
       </div>
     </section>
+    <section class="story" aria-labelledby="problem-title">
+      <h2 id="problem-title">The problem</h2>
+      <p class="lead">After post-training, a paper reports how much a model improved. That number comes from a scorer, which is the rule, test or language-model judge that decides whether each answer is correct.</p>
+      <p>If two scorers disagree, the reported gain depends on which one was chosen. If the starting model already scores close to 100%, there is almost no room left to show any gain. We ask: does the choice of scorer change how much improvement we measure after Group Relative Policy Optimization (GRPO)?</p>
+    </section>
+
+    <section class="method" aria-labelledby="setup-title">
+      <h2 id="setup-title">What we did</h2>
+      <p>We started from Qwen2.5-7B-Instruct and post-trained it with GRPO on math and on code, using five reward designs. The base model and every trained checkpoint wrote 32 answers to each test question. We then scored the same saved answers with several scorers, so any difference comes from the scorer and not from the answers. Pass@32 is the share of questions where at least one of the 32 answers is accepted.</p>
+      <p>The test set has 1,819 math questions (MATH-500 and GSM8K test) and 421 code questions (164 from HumanEval and 257 from MBPP). These are the five scorers:</p>
+      <ul class="key">
+        <li><b>EM</b><span><strong>Exact match.</strong> The final answer must equal the reference answer after tidying its format.</span></li>
+        <li><b>NT</b><span><strong>Numerical tolerance.</strong> A numeric answer counts if it is close enough to the reference.</span></li>
+        <li><b>CE</b><span><strong>Code execution.</strong> The answer is checked by running it in Python. On code, this scorer is left out for the trained checkpoints, because its verifier was defective.</span></li>
+        <li><b>SLJ</b><span><strong>Strong language-model judge.</strong> Qwen2.5-72B-Instruct reads the question, the reference and the answer, and says correct or incorrect.</span></li>
+        <li><b>WLJ</b><span><strong>Weak language-model judge.</strong> Qwen2.5-7B-Instruct, the same model family as the one we trained, judging the same way.</span></li>
+      </ul>
+      <p>Math uses all five scorers. The trained-code comparison uses the two judges, SLJ and WLJ.</p>
+    </section>
+
     <section class="results" aria-labelledby="findings">
       <div>
-        <h2 id="findings">What the scorers agree on</h2>
-        <p>The paper reports higher math Pass@32 scores for all seven post-trained checkpoints under each of the five scorers. Their checkpoint rankings broadly agree. The rank intervals resample checkpoints and leave prompt-level uncertainty open.</p>
-        <p>On code, both language-model judges already score the baseline above 95%. The observed gains range from 0.24 to 1.43 percentage points in Pass@32. Those gains lack paired uncertainty estimates, so the available evidence leaves the effect of post-training unresolved.</p>
+        <h2 id="findings">Results</h2>
+        <p><strong>Math: the scorer barely matters.</strong> All seven post-trained checkpoints score higher than the base model under each of the five scorers. The gains are 28 to 33 percentage points, and for any one checkpoint the five scorers' estimates differ by at most 1.1 points. The checkpoint rankings broadly agree. The rank intervals resample checkpoints and leave prompt-level uncertainty open.</p>
+        <p><strong>Code: there is little room to measure a gain.</strong> Both judges already score the base model above 95%. Across three judge-trained runs the estimated gains range from 0.24 to 1.43 percentage points. Two runs that differ only in training seed get 0.48 and 1.43 points from the weak judge, and 0.71 points from the strong judge for both. These gains lack paired uncertainty estimates, so the effect of post-training stays unresolved.</p>
+        <p><strong>Judge or tests?</strong> In a separate comparison of two pretrained models, missing function names in the MBPP prompts explain most of the gap between judging answers and running their tests. On HumanEval, which gives the function names, the strong judge scores the models about 5 to 9 points higher than running the tests.</p>
       </div>
       <dl class="numbers">
-        <dt>0.764–1.000</dt>
-        <dd>Math Kendall τ across the ten scorer pairs</dd>
+        <dt>28&ndash;33 points</dt>
+        <dd>Math gain from post-training, found by all five scorers</dd>
+        <dt>0.764&ndash;1.000</dt>
+        <dd>Math Kendall &tau; across the ten scorer pairs</dd>
         <dt>Above 95%</dt>
-        <dd>Code baseline Pass@32 under both judges</dd>
+        <dd>Code base-model Pass@32 under both judges</dd>
+        <dt>0.24&ndash;1.43 points</dt>
+        <dd>Estimated code gains over three judge-trained runs</dd>
       </dl>
-    </section>
-    <section class="method" aria-labelledby="setup-title">
-      <h2 id="setup-title">How we measured post-training gains</h2>
-      <p>We compared Qwen2.5-7B-Instruct before and after Group Relative Policy Optimization (GRPO). For each checkpoint, we sampled 32 answers per question and scored the same answers under each evaluator. The evaluation used 1,819 math prompts and 421 code prompts. The math comparison keeps five scorers. The trained-code comparison uses the two language-model judges.</p>
     </section>
     <div class="figures" id="figures">
       <figure>
         <img src="assets/pretrained-baseline.png" alt="Pass at 32 for the Qwen baseline. The five math scores cluster near 65%, while the two code judge scores are above 95%.">
-        <figcaption><strong>Baseline headroom.</strong> Pass@32 measures whether at least one of 32 sampled answers passes the scorer. The dotted area is the gap from the baseline score to one. Code shows the two judges used for the trained-checkpoint comparison.</figcaption>
+        <figcaption><strong>Baseline headroom.</strong> Pass@32 of the base model, for each scorer. The dotted area is the gap from the baseline score to 1, which is the room left to show a gain. Math uses all five scorers. Code shows the two judges used for the trained-checkpoint comparison. Values are fractions of questions, so 0.615 means 61.5%.<span class="keyline"><strong>Key.</strong> EM: exact match. NT: numerical tolerance. CE: code execution. SLJ (72B): strong language-model judge, Qwen2.5-72B-Instruct. WLJ (7B): weak language-model judge, Qwen2.5-7B-Instruct. <em>n</em> is the number of questions.</span></figcaption>
       </figure>
       <figure>
         <img src="assets/judge-resolution.png" alt="Observed gains relative to the baseline. The math gains are larger, while the two code judges report small and differing gains for three judge-trained runs.">
-        <figcaption><strong>Gains across checkpoints.</strong> Each range spans the available trained checkpoints for that domain and judge. The three code comparisons use judge scores on cached outputs. Paired uncertainty intervals are unavailable for these gains.</figcaption>
+        <figcaption><strong>Gains across checkpoints.</strong> <strong>Left:</strong> the base model's score (grey) and the range of gains from the trained checkpoints, with the number of checkpoints (ckpts) per row. <strong>Right:</strong> the estimated gain on code for each of the three judge-trained runs, as scored by each judge. The two SLJ-trained runs (seed 1 and seed 2) differ only in training seed. Values are fractions, so 0.0143 is 1.43 percentage points. Paired uncertainty intervals are unavailable for these gains.<span class="keyline"><strong>Key.</strong> SLJ-trained: trained with the strong judge as its reward. WLJ-trained: trained with the weak judge as its reward. SLJ (72B) and WLJ (7B) in the bars are the judges that scored the run. &Delta;Pass@32 is the trained model's score minus the base model's score. Seed: the random-number start of a training run.</span></figcaption>
       </figure>
     </div>
+
+    <section class="story" aria-labelledby="conclusions-title">
+      <h2 id="conclusions-title">Conclusions</h2>
+      <ul>
+        <li><strong>On math, the choice of scorer changed the measured gain very little.</strong> All five scorers found a gain of about 28 to 33 points.</li>
+        <li><strong>On code, a high starting score leaves almost no room to measure a gain.</strong> With the base model above 95% under both judges, the gains were small, differed between judges, and had no paired uncertainty estimates.</li>
+        <li><strong>Report the base score for each scorer.</strong> When a base score is close to 100%, small gains need uncertainty estimates and an independent check.</li>
+      </ul>
+    </section>
+
     <section class="limits" aria-labelledby="limits-title">
       <h2 id="limits-title">Scope of the study</h2>
       <p>The study post-trains one base model, Qwen-2.5-7B-Instruct. Three code runs used a defective execution verifier and were excluded. The trained-checkpoint results use the original saved outputs. A later replay produced more malformed outputs, and the source of that discrepancy remains unresolved.</p>
