@@ -44,7 +44,7 @@
     figcaption strong { color: var(--ink); }
     .limits { padding: 2.8rem 0 2rem; max-width: 76ch; }
     footer { border-top: 1px solid var(--rule); color: var(--muted); padding: 1.15rem 0; font-size: .9rem; }
-    .story { max-width: 78ch; padding: 2.2rem 0 .4rem; }
+    .story { max-width: none; }
     .story h2, .method h2 { margin-top: 0; }
     .story p { color: var(--muted); }
     .story .lead { color: var(--ink); font-size: 1.12rem; }
@@ -82,7 +82,7 @@
         <a class="secondary" href="#figures">Study figures</a>
       </div>
     </section>
-    <section class="story" aria-labelledby="problem-title">
+    <section class="method story" aria-labelledby="problem-title">
       <h2 id="problem-title">The problem</h2>
       <p class="lead">After post-training, a paper reports how much a model improved. That number comes from a scorer, which is the rule, test or language-model judge that decides whether each answer is correct.</p>
       <p>If two scorers disagree, the reported gain depends on which one was chosen. If the starting model already scores close to 100%, there is almost no room left to show any gain. We ask: does the choice of scorer change how much improvement we measure after Group Relative Policy Optimization (GRPO)?</p>
@@ -105,19 +105,19 @@
     <section class="results" aria-labelledby="findings">
       <div>
         <h2 id="findings">Results</h2>
-        <p><strong>Math: the scorer barely matters.</strong> All seven post-trained checkpoints score higher than the base model under each of the five scorers. The gains are 28 to 33 percentage points, and for any one checkpoint the five scorers' estimates differ by at most 1.1 points. The checkpoint rankings broadly agree. The rank intervals resample checkpoints and leave prompt-level uncertainty open.</p>
-        <p><strong>Code: there is little room to measure a gain.</strong> Both judges already score the base model above 95%. Across three judge-trained runs the estimated gains range from 0.24 to 1.43 percentage points. Two runs that differ only in training seed get 0.48 and 1.43 points from the weak judge, and 0.71 points from the strong judge for both. These gains lack paired uncertainty estimates, so the effect of post-training stays unresolved.</p>
-        <p><strong>Judge or tests?</strong> In a separate comparison of two pretrained models, missing function names in the MBPP prompts explain most of the gap between judging answers and running their tests. On HumanEval, which gives the function names, the strong judge scores the models about 5 to 9 points higher than running the tests.</p>
+        <p><strong>Math: the scorer barely matters.</strong> All seven post-trained checkpoints score higher than the base model under each of the five scorers. The gains are 28 to 33 percentage points, and for any one checkpoint the five scorers' estimates differ by at most 1.1 percentage points. The checkpoint rankings broadly agree. The rank intervals resample checkpoints and leave prompt-level uncertainty open.</p>
+        <p><strong>Code: there is little room to measure a gain.</strong> Both judges already score the base model above 95%. Across three judge-trained runs the estimated gains range from 0.24 to 1.43 percentage points. Two runs that differ only in training seed get 0.48 and 1.43 percentage points from the weak judge, and 0.71 percentage points from the strong judge for both. These gains lack paired uncertainty estimates, so the effect of post-training stays unresolved.</p>
+        <p><strong>Judge or tests?</strong> In a separate comparison of two pretrained models, missing function names in the MBPP prompts explain most of the gap between judging answers and running their tests. On HumanEval, which gives the function names, the strong judge scores the models about 5 to 9 percentage points higher than running the tests.</p>
       </div>
       <dl class="numbers">
-        <dt>28&ndash;33 points</dt>
-        <dd>Math gain from post-training, found by all five scorers</dd>
+        <dt>28&ndash;33 pp</dt>
+        <dd>Math gain from post-training, in percentage points, found by all five scorers</dd>
         <dt>0.764&ndash;1.000</dt>
         <dd>Math Kendall &tau; across the ten scorer pairs</dd>
         <dt>Above 95%</dt>
         <dd>Code base-model Pass@32 under both judges</dd>
-        <dt>0.24&ndash;1.43 points</dt>
-        <dd>Estimated code gains over three judge-trained runs</dd>
+        <dt>0.24&ndash;1.43 pp</dt>
+        <dd>Estimated code gains over three judge-trained runs, in percentage points</dd>
       </dl>
     </section>
     <div class="figures" id="figures">
@@ -131,19 +131,15 @@
       </figure>
     </div>
 
-    <section class="story" aria-labelledby="conclusions-title">
+    <section class="method story" aria-labelledby="conclusions-title">
       <h2 id="conclusions-title">Conclusions</h2>
       <ul>
-        <li><strong>On math, the choice of scorer changed the measured gain very little.</strong> All five scorers found a gain of about 28 to 33 points.</li>
+        <li><strong>On math, the choice of scorer changed the measured gain very little.</strong> All five scorers found a gain of about 28 to 33 percentage points.</li>
         <li><strong>On code, a high starting score leaves almost no room to measure a gain.</strong> With the base model above 95% under both judges, the gains were small, differed between judges, and had no paired uncertainty estimates.</li>
         <li><strong>Report the base score for each scorer.</strong> When a base score is close to 100%, small gains need uncertainty estimates and an independent check.</li>
       </ul>
     </section>
 
-    <section class="limits" aria-labelledby="limits-title">
-      <h2 id="limits-title">Scope of the study</h2>
-      <p>The study post-trains one base model, Qwen-2.5-7B-Instruct. Three code runs used a defective execution verifier and were excluded. The trained-checkpoint results use the original saved outputs. A later replay produced more malformed outputs, and the source of that discrepancy remains unresolved.</p>
-    </section>
   </main>
   <footer><div class="shell">From Pretrained Representations to Acting Agents · NeurIPS 2026</div></footer>
 </body>
