@@ -140,8 +140,8 @@
         <li><strong>On math, the choice of scorer changed the measured gain very little.</strong> All five scorers found a gain of about 28 to 33 percentage points.</li>
         <li><strong>On code, a high starting score leaves almost no room to measure a gain.</strong> With the base model above 95% under both judges, the gains were small, differed between judges, and had no paired uncertainty estimates.</li>
         <li><strong>Report the base score for each scorer.</strong> When a base score is close to 100%, small gains need uncertainty estimates and an independent check.</li>
-        <li><strong>Check each domain separately.</strong> A scorer that agrees with the others on math may not be reliable on code, where the base score is already near the top and one execution verifier was defective.</li>
-        <li><strong>Use more than one training seed before trusting a small gain.</strong> This is our recommendation. Two runs that differ only in seed gave different gains here.</li>
+        <li><strong>Check each domain separately.</strong> A scorer that agrees with the others on math may not be reliable on code, where the base score is already near the top and the execution verifier was defective.</li>
+        <li><strong>Use more than one training seed before trusting a small gain.</strong> This is our recommendation. Two runs that differ only in seed got different gains from the weak judge here.</li>
       </ul>
     </section>
 
