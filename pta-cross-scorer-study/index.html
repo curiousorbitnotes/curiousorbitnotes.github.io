@@ -130,7 +130,7 @@
       </figure>
       <figure>
         <img src="assets/judge-resolution.png" alt="Left: base-model score and range of gains for each judge and domain. Math gains are about 29 to 33 percentage points. Code gains are 0.24 to 1.43 percentage points. Right: code gain for each of three judge-trained runs, scored by each judge.">
-        <figcaption><strong>Gains across checkpoints.</strong> <strong>Left:</strong> the base model's score (grey) and the range of gains from the trained checkpoints (colour), with one dot for each trained checkpoint. <strong>Right:</strong> the estimated gain on code for each of the three judge-trained runs, in percentage points, as scored by each judge. The two SLJ-trained runs differ only in training seed. Paired uncertainty intervals are unavailable for these gains.<span class="keyline"><strong>In plain words.</strong> Training raised the math score by about 29 to 33 percentage points, from about 65% to between 94% and 98%, and all five scorers agreed. On code, training changed the score by less than 1.5 percentage points. The two judges gave different gains, and two runs that differ only in training seed got different numbers from the weak judge (0.48 and 1.43). With so little room and no uncertainty estimates, we cannot tell whether training helped on code.</span></figcaption>
+        <figcaption><strong>Gains across checkpoints.</strong> <strong>Left:</strong> the base model's score (grey) and the range of gains from the trained checkpoints (colour), with one dot for each trained checkpoint. <strong>Right:</strong> the estimated gain on code for each of the three judge-trained runs, in percentage points, as scored by each judge. The two SLJ-trained runs differ only in training seed. Paired uncertainty intervals are unavailable for these gains.<span class="keyline"><strong>In plain words.</strong> Training raised the math score by about 29 to 33 percentage points, from about 65% to between 94% and 98%, and all five scorers agreed. On code, training changed the score by less than 1.5 percentage points. The two judges gave different gains, and two runs that differ only in training seed got different numbers from the weak judge (0.48 and 1.43). With so little room and no uncertainty estimates, we cannot tell whether training helped on code. A different random seed can also move the measured gain by several points (about 4 on math, for the three exact-match runs), so one run is not enough to be sure.</span></figcaption>
       </figure>
     </div>
 
@@ -140,6 +140,8 @@
         <li><strong>On math, the choice of scorer changed the measured gain very little.</strong> All five scorers found a gain of about 28 to 33 percentage points.</li>
         <li><strong>On code, a high starting score leaves almost no room to measure a gain.</strong> With the base model above 95% under both judges, the gains were small, differed between judges, and had no paired uncertainty estimates.</li>
         <li><strong>Report the base score for each scorer.</strong> When a base score is close to 100%, small gains need uncertainty estimates and an independent check.</li>
+        <li><strong>Check each domain separately.</strong> A scorer that agrees with the others on math may not be reliable on code, where the base score is already near the top and one execution verifier was defective.</li>
+        <li><strong>Use more than one training seed before trusting a small gain.</strong> This is our recommendation. Two runs that differ only in seed gave different gains here.</li>
       </ul>
     </section>
 
