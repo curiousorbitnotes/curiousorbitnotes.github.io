@@ -57,7 +57,11 @@
     .key span strong { color: var(--ink); }
     .keyline { display: block; margin-top: .5rem; font-size: .93rem; }
     .method p, .results p, .story li, .key span, figcaption { text-align: justify; hyphens: auto; }
-    .hero-copy { text-align: left; }
+    .hero h1, .hero-copy { text-align: justify; hyphens: manual; }
+    .hero h1 { font-size: min(4.8rem, calc((100vw - 3rem) / 11.2)); }
+    .hero h1, .subtitle, .byline, .hero-copy { max-width: 54rem; }
+    .hero h1 .tl { display: block; text-align: justify; text-align-last: justify; white-space: nowrap; }
+    @media (max-width: 30rem) { .hero h1 .tl { white-space: normal; text-align-last: left; } }
     .method p, .story p { max-width: none; }
     @media (max-width: 42rem) {
       .shell { width: calc(100% - 2rem); }
@@ -75,7 +79,7 @@
   </header>
   <main class="shell">
     <section class="hero" aria-labelledby="paper-title">
-      <h1 id="paper-title">Can We Tell What GRPO Post-Training Added?</h1>
+      <h1 id="paper-title"><span class="tl">Can We Tell What GRPO</span> <span class="tl">Post-Training Added?</span></h1>
       <p class="subtitle">A Cross-Scorer Study Across Math and Code</p>
       <p class="byline">Masoud Fetanat <span>· UNSW Sydney</span></p>
       <p class="hero-copy">A post-training gain depends on the scorer used to measure it. We score the same saved outputs with several evaluators to see when they agree and when the baseline leaves too little room to measure improvement.</p>
