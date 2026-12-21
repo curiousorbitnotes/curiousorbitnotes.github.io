@@ -1,1 +1,41 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Research projects | Curious Orbit Notes</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0d1117;color:#edf2f9;font:18px/1.6 Arial,Helvetica,sans-serif}main{max-width:650px;padding:48px}a{color:#69dfc7}p{color:#aab8cb}h1{line-height:1.15}</style></head><body><main><p>CURIOUS ORBIT NOTES</p><h1>Research projects</h1><h2>Impossible Code, Barely Changed Score</h2><p>A replay study of judge-based code evaluation.</p><p><a href="https://curiousorbitnotes.github.io/evorobust-replay-study/">Explore the study</a> &middot; <a href="https://github.com/curiousorbitnotes/evorobust-replay-study">Code</a> &middot; <a href="https://arxiv.org/pdf/2611.01572">Paper</a></p></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://curiousorbitnotes.github.io/">
+  <meta name="description" content="Masoud Fetanat's NeurIPS 2026 workshop papers on GRPO post-training and the reliability of LLM judges for code evaluation. Read the papers and download citations.">
+  <title>Masoud Fetanat | Research on LLM Evaluation</title>
+  <style>
+    body { margin: 0; background: #0d1117; color: #edf2f9; font: 1.0625rem/1.65 system-ui, sans-serif; }
+    main { width: min(100% - 2rem, 46rem); margin: 0 auto; padding: clamp(2rem, 7vw, 5rem) 0; }
+    h1, h2 { line-height: 1.22; margin: 0 0 .65rem; }
+    h1 { font-size: clamp(2rem, 6vw, 3.25rem); }
+    h2 { font-size: clamp(1.2rem, 3vw, 1.55rem); }
+    p { margin: 0 0 .75rem; color: #b9c5d1; }
+    a { color: #78e2ca; text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid #edf2f9; outline-offset: .2rem; }
+    article { border-top: 1px solid #34404c; margin-top: 1.6rem; padding-top: 1.6rem; }
+    .links { display: flex; flex-wrap: wrap; gap: .4rem 1.15rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Masoud Fetanat</h1>
+    <p>Research on GRPO post-training and LLM evaluation.</p>
+    <p class="links"><a href="https://research.unsw.edu.au/people/dr-masoud-fetanat">UNSW Research profile</a><a href="https://orcid.org/0000-0001-8882-9937">ORCID</a></p>
+    <article>
+      <h2><a href="/pta-cross-scorer-study/">Can We Tell What GRPO Post-Training Added? A Cross-Scorer Study Across Math and Code</a></h2>
+      <p>NeurIPS 2026 PTA Workshop</p>
+      <p>Five scorers agree closely on measured math gains. On code, both model judges already score the base model above 95%, leaving little room to measure improvement.</p>
+      <p class="links"><a href="https://arxiv.org/abs/2611.41522">arXiv</a><a href="/pta-cross-scorer-study/paper.pdf">PDF</a><a href="/pta-cross-scorer-study/citation.bib" download>BibTeX</a></p>
+    </article>
+    <article>
+      <h2><a href="/evorobust-replay-study/">Impossible Code, Barely Changed Score: A Replay Study of Judge-Based Evaluation</a></h2>
+      <p>NeurIPS 2026 EvoRobust Workshop</p>
+      <p>Replaying a code generation evaluation exposed major syntax failures that only slightly lowered scores from the strong LLM judge.</p>
+      <p class="links"><a href="https://arxiv.org/abs/2611.01572">arXiv</a><a href="/evorobust-replay-study/paper.pdf">PDF</a><a href="/evorobust-replay-study/citation.bib" download>BibTeX</a><a href="https://github.com/curiousorbitnotes/evorobust-replay-study">Code</a></p>
+    </article>
+  </main>
+</body>
+</html>
