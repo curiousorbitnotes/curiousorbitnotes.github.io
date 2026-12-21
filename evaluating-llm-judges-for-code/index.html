@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://curiousorbitnotes.github.io/evaluating-llm-judges-for-code/">
+  <meta name="description" content="A short guide to evaluating LLM judges for Python code generation. Use a copyable table to compare judge Pass@k, syntax validity, and execution Pass@k on the same answers.">
+  <title>How to Evaluate LLM Judges for Code Generation</title>
+  <style>
+    :root { color-scheme: dark; }
+    body { margin: 0; background: #0d1117; color: #edf2f9; font: 1.0625rem/1.65 system-ui, sans-serif; }
+    main { width: min(100% - 2rem, 46rem); margin: 0 auto; padding: clamp(2rem, 6vw, 4rem) 0; }
+    h1, h2 { line-height: 1.2; }
+    h1 { font-size: clamp(2rem, 6vw, 3.25rem); margin: 1.4rem 0 .8rem; }
+    h2 { font-size: 1.4rem; margin: 2rem 0 .7rem; }
+    p, li { color: #c6d0db; }
+    a { color: #78e2ca; text-underline-offset: .2em; }
+    a:focus-visible, summary:focus-visible, textarea:focus-visible, .table-wrap:focus-visible { outline: 2px solid #edf2f9; outline-offset: .2rem; }
+    li + li { margin-top: .45rem; }
+    .lead { font-size: 1.15rem; }
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #465363; padding: .55rem .65rem; text-align: left; vertical-align: top; }
+    thead { background: #19232d; }
+    details { margin-top: 1rem; }
+    summary { cursor: pointer; }
+    textarea { box-sizing: border-box; width: 100%; margin-top: .6rem; padding: .75rem; background: #19232d; color: inherit; border: 1px solid #465363; border-radius: .25rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="Site"><a href="/">Research publications</a></nav>
+    <article>
+      <h1>How to evaluate LLM judges for code generation</h1>
+      <p class="lead">A language model can give generated code a high score even when much of it fails to parse. When evaluating Python code generation, report judge approval, syntax validity, and execution against tests on the same saved answers.</p>
+
+      <h2>Three checks answer different questions</h2>
+      <ol>
+        <li><strong>Judge Pass@k.</strong> How often does a problem have at least one answer the LLM judge accepts within the attempt budget?</li>
+        <li><strong>Syntax-validity rate.</strong> What share of all generated answers yields non-empty Python that parses after extraction? Specify how missing code and extraction failures enter the denominator.</li>
+        <li><strong>Execution Pass@k.</strong> How often does a problem have at least one answer that passes the specified tests within the same attempt budget? Execution checks behavior covered by those tests.</li>
+      </ol>
+      <p>Use the same prompts, saved answers, and attempt budget for all three checks. State how you select the attempts or estimate Pass@k, and record the benchmark version, extraction rule, judge model and prompt, and test harness. For each scorer, report the base-model score and the post-training change. If a gain is small, report uncertainty from paired comparisons over the same problems.</p>
+
+      <h2 id="reporting-table">Copyable reporting table</h2>
+      <p>Use one row per checkpoint, benchmark, and value of <var>k</var>. Report syntax validity over the saved attempts. For both Pass@k columns, report the proportion of problems with an accepted answer under the stated calculation.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="reporting-table">
+        <table aria-label="Code generation evaluation reporting template">
+          <thead>
+            <tr><th scope="col">Checkpoint</th><th scope="col">Benchmark</th><th scope="col">Samples per problem</th><th scope="col">k</th><th scope="col">Judge Pass@k</th><th scope="col">Python syntax validity</th><th scope="col">Execution Pass@k</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Base model</th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">Post-trained model</th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <details>
+        <summary>Copy the table as Markdown</summary>
+        <p>Select and copy the template below.</p>
+        <textarea aria-label="Copyable Markdown reporting table" readonly spellcheck="false" rows="5">| Checkpoint | Benchmark | Samples per problem | k | Judge Pass@k | Python syntax validity | Execution Pass@k |
+|---|---|---:|---:|---:|---:|---:|
+| Base model | | | | | | |
+| Post-trained model | | | | | | |</textarea>
+      </details>
+
+      <h2>What the two studies found</h2>
+      <p><strong>A high baseline limits the gain you can measure.</strong> In a study of Group Relative Policy Optimization (GRPO) on math and code, five scorers agreed closely on the measured math gains. The two code judges already rated the base model above 95% at Pass@32, leaving little room to detect improvement. The small measured code gains differed by scorer and lacked paired uncertainty estimates. <a href="https://arxiv.org/abs/2611.41522">Can We Tell What GRPO Post-Training Added?</a></p>
+      <p><strong>High judge approval can coexist with low execution scores.</strong> In a separate replay on 421 HumanEval and MBPP problems, two trained checkpoints produced invalid Python on 63% to 67% of attempts. For the judge-trained checkpoint&rsquo;s replay outputs, the stronger judge gave 96.44% at Pass@128, compared with 28.27% under execution tests on the same outputs. A syntax check exposes a failure that the judge score can obscure. <a href="https://arxiv.org/abs/2611.01572">Impossible Code, Barely Changed Score</a></p>
+    </article>
+  </main>
+</body>
+</html>
