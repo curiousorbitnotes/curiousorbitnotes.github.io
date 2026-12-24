@@ -11,7 +11,7 @@
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="canonical" href="https://curiousorbitnotes.github.io/evaluating-llm-judges-for-code/">
-  <meta name="description" content="A short guide to evaluating LLM judges for Python code generation. Use a copyable table to compare judge Pass@k, syntax validity, and execution Pass@k on the same answers.">
+  <meta name="description" content="Compare LLM-as-a-judge scores with execution tests on generated Python. Download a Pass@k reporting template and see examples from HumanEval, MBPP, and GRPO post-training.">
   <title>How to Evaluate LLM Judges for Code Generation</title>
   <style>
     :root { color-scheme: dark; }
@@ -49,8 +49,13 @@
       </ol>
       <p>Use the same prompts, saved answers, and attempt budget for all three checks. State how you select the attempts or estimate Pass@k, and record the benchmark version, extraction rule, judge model and prompt, and test harness. For each scorer, report the base-model score and the post-training change. If a gain is small, report uncertainty from paired comparisons over the same problems.</p>
 
+      <h2 id="compare-judge-and-execution">How to compare an LLM judge with execution tests</h2>
+      <p>Keep a record for each saved answer with the problem ID, attempt ID, judge verdict, syntax result, and test result. Count how often the judge accepts an answer that fails to parse, and report that count over all judge-accepted answers. Track missing code, test failures, timeouts, and harness errors separately so readers can see what drove the disagreements.</p>
+      <p>When evaluating HumanEval or MBPP, check that the prompt gives the model the function name and signature expected by the tests. Otherwise, a test failure can reflect the prompt format. For a GRPO comparison, record the base checkpoint alongside each trained checkpoint and compute the gain using the same scorer for both.</p>
+
       <h2 id="reporting-table">Copyable reporting table</h2>
       <p>Use one row per checkpoint, benchmark, and value of <var>k</var>. Report syntax validity over the saved attempts. For both Pass@k columns, report the proportion of problems with an accepted answer under the stated calculation.</p>
+      <p><a href="reporting-template.csv" download>Download the reporting table as CSV</a></p>
       <div class="table-wrap" tabindex="0" role="region" aria-labelledby="reporting-table">
         <table aria-label="Code generation evaluation reporting template">
           <thead>
@@ -72,8 +77,14 @@
       </details>
 
       <h2>What the two studies found</h2>
-      <p><strong>A high baseline limits the gain you can measure.</strong> In a study of Group Relative Policy Optimization (GRPO) on math and code, five scorers agreed closely on the measured math gains. The two code judges already rated the base model above 95% at Pass@32, leaving little room to detect improvement. The small measured code gains differed by scorer and lacked paired uncertainty estimates. <a href="https://arxiv.org/abs/2611.41522">Can We Tell What GRPO Post-Training Added?</a></p>
-      <p><strong>High judge approval can coexist with low execution scores.</strong> In a separate replay on 421 HumanEval and MBPP problems, two trained checkpoints produced invalid Python on 63% to 67% of attempts. For the judge-trained checkpoint&rsquo;s replay outputs, the stronger judge gave 96.44% at Pass@128, compared with 28.27% under execution tests on the same outputs. A syntax check exposes a failure that the judge score can obscure. <a href="https://arxiv.org/abs/2611.01572">Impossible Code, Barely Changed Score</a></p>
+      <p><strong>A high baseline limits the gain you can measure.</strong> In a study of Group Relative Policy Optimization (GRPO) on math and code, five scorers agreed closely on the measured math gains. The two code judges already rated the base model above 95% at Pass@32, leaving little room to detect improvement. The small measured code gains differed by scorer and lacked paired uncertainty estimates.</p>
+      <p><strong>High judge approval can coexist with low execution scores.</strong> In a separate replay on 421 HumanEval and MBPP problems, two trained checkpoints produced invalid Python on 63% to 67% of attempts. For the judge-trained checkpoint&rsquo;s replay outputs, the stronger judge gave 96.44% at Pass@128, compared with 28.27% under execution tests on the same outputs. A syntax check exposes a failure that the judge score can obscure.</p>
+
+      <h2 id="references">References and citation downloads</h2>
+      <ul>
+        <li>Fetanat, M. (2026). <a href="https://arxiv.org/abs/2611.41522">Can We Tell What GRPO Post-Training Added? A Cross-Scorer Study Across Math and Code</a>. <a href="/pta-cross-scorer-study/citation.bib" download>GRPO study BibTeX</a>.</li>
+        <li>Fetanat, M. (2026). <a href="https://arxiv.org/abs/2611.01572">Impossible Code, Barely Changed Score: A Replay Study of Judge-Based Evaluation</a>. <a href="/evorobust-replay-study/citation.bib" download>Replay study BibTeX</a>. <a href="https://github.com/curiousorbitnotes/evorobust-replay-study/blob/main/docs/REPRODUCIBILITY.md">Replay methods and data availability</a>.</li>
+      </ul>
     </article>
   </main>
 </body>

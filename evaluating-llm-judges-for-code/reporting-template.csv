@@ -1,0 +1,3 @@
+Checkpoint,Benchmark,Samples per problem,k,Judge Pass@k,Python syntax validity,Execution Pass@k
+Base model,,,,,,
+Post-trained model,,,,,,
