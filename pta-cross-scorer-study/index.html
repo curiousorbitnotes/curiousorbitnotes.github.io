@@ -206,7 +206,8 @@
       </dl>
     </section>
     <section class="method" aria-labelledby="search-questions-title">
-      <h2 id="search-questions-title">What can a cross-scorer evaluation tell us?</h2>
+      <h2 id="search-questions-title">How to evaluate GRPO post-training gains</h2>
+      <p>Evaluate the base model and the GRPO checkpoint on the same prompts with the same number of attempts. Save the outputs and score each set of answers with every evaluator. Report the baseline and gain separately for each scorer. For code, record the judge score, the Python syntax-validity rate, and the execution score where reliable tests are available. <a href="/evaluating-llm-judges-for-code/#reporting-table">Copy the reporting table</a>.</p>
       <h3>Does scorer choice change the measured GRPO gains?</h3>
       <p>When we scored the same saved answers, the five math scorers agreed closely on each checkpoint's gain. On code, both LLM judges gave the base model a Pass@32 above 95%. Their small estimated gains and the absence of paired uncertainty estimates leave the code improvement unresolved.</p>
       <h3>Why compare the judge with execution on HumanEval and MBPP?</h3>
